@@ -5,6 +5,7 @@ import TaskItem from "@tiptap/extension-task-item";
 import TaskList from "@tiptap/extension-task-list";
 import { Table } from "@tiptap/extension-table";
 import Image from "@tiptap/extension-image";
+import { FontSizeExtension } from "@/extensions/font-size";
 import TextAlign from "@tiptap/extension-text-align";
 import Link from "@tiptap/extension-link";
 import { Color } from "@tiptap/extension-color";
@@ -56,6 +57,7 @@ export const Editor = () => {
         },
         extensions: [
             StarterKit,
+            FontSizeExtension,
             TextAlign.configure({
                 types: ["heading", "paragraph"],
             }),
