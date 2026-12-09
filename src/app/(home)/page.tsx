@@ -1,5 +1,5 @@
 import { Navbar } from "./navbar";
-import Link from "next/link";
+import { TemplatesGallery } from "./templates-gallery";
 import React from "react";
 
 const Home = () => {
@@ -9,13 +9,7 @@ const Home = () => {
                 <Navbar />
             </div>
             <div className="mt-16">
-                Click{" "}
-                <Link href="/documents/123">
-                    <span className="text-blue-500 underline">
-                        &nbsp;Here&nbsp;
-                    </span>
-                </Link>{" "}
-                To Go To Document ID
+                <TemplatesGallery />
             </div>
         </div>
     );
