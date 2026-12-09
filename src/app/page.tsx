@@ -1,11 +1,16 @@
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import React from "react";
 
 const Home = () => {
     return (
         <div className="flex justify-center items-center min-h-screen">
-            <Button>Click Me</Button>
-            <div>Home</div>
+            Click
+            <Link href="/documents/123">
+                <span className="text-blue-500 underline">
+                    &nbsp;Here&nbsp;
+                </span>
+            </Link>
+            To Go To Document ID
         </div>
     );
 };
