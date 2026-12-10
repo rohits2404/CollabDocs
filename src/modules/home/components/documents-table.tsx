@@ -1,5 +1,5 @@
 import { PaginationStatus } from "convex/browser";
-import { Doc } from "../../../convex/_generated/dataModel";
+import { Doc } from "../../../../convex/_generated/dataModel";
 import { LoaderIcon } from "lucide-react";
 import {
     Table,

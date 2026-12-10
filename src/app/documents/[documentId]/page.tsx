@@ -2,7 +2,7 @@ import { Id } from "../../../../convex/_generated/dataModel";
 import { auth } from "@clerk/nextjs/server";
 import { preloadQuery } from "convex/nextjs";
 import { api } from "../../../../convex/_generated/api";
-import { Document } from "./document";
+import { Document } from "@/modules/documents/components/document";
 import React from "react";
 
 interface DocumentIdPageProps {

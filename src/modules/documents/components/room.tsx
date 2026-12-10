@@ -7,7 +7,7 @@ import {
     ClientSideSuspense,
 } from "@liveblocks/react/suspense";
 import { useParams } from "next/navigation";
-import { getDocuments, getUsers } from "./actions";
+import { getDocuments, getUsers } from "@/lib/documents/actions";
 import { toast } from "sonner";
 import { FullscreenLoader } from "@/components/fullscreen-loader";
 import { Id } from "../../../../convex/_generated/dataModel";

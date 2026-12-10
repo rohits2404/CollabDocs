@@ -4,7 +4,7 @@ import { Preloaded, usePreloadedQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import { Room } from "./room";
 import { Navbar } from "./navbar";
-import { Toolbar } from "./toolbar";
+import { Toolbar } from "../../../modules/documents/components/toolbar";
 import { Editor } from "./editor";
 
 interface DocumentProps {

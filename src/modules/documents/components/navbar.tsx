@@ -42,8 +42,8 @@ import {
 import { BsFilePdf } from "react-icons/bs";
 import { RenameDialog } from "@/components/rename-dialog";
 import { RemoveDialog } from "@/components/remove-dialog";
-import { Avatars } from "./avatars";
-import { Inbox } from "./inbox";
+import { Avatars } from "../../../modules/documents/components/avatars";
+import { Inbox } from "../../../modules/documents/components/inbox";
 import { OrganizationSwitcher, UserButton } from "@clerk/nextjs";
 
 interface NavbarProps {

@@ -1,0 +1,36 @@
+"use client";
+
+import { useSearchParam } from "@/hooks/use-search-param";
+import { useConvexAuth, usePaginatedQuery } from "convex/react";
+import { api } from "../../../convex/_generated/api";
+import { Navbar } from "./components/navbar";
+import { TemplatesGallery } from "./components/templates-gallery";
+import { DocumentsTable } from "./components/documents-table";
+
+export const Home = () => {
+    const [search] = useSearchParam();
+
+    const { isAuthenticated } = useConvexAuth();
+
+    const { results, status, loadMore } = usePaginatedQuery(
+        api.documents.get,
+        isAuthenticated ? { search } : "skip",
+        { initialNumItems: 5 },
+    );
+
+    return (
+        <div className="min-h-screen flex flex-col">
+            <div className="fixed top-0 left-0 right-0 z-10 h-16 bg-white p-4">
+                <Navbar />
+            </div>
+            <div className="mt-16">
+                <TemplatesGallery />
+                <DocumentsTable
+                    documents={results}
+                    loadMore={loadMore}
+                    status={status}
+                />
+            </div>
+        </div>
+    );
+};
