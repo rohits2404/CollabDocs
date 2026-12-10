@@ -84,8 +84,8 @@ export function Room({ children }: { children: ReactNode }) {
             <RoomProvider
                 id={params.documentId as string}
                 initialStorage={{
-                    leftMargin: 0,
-                    rightMargin: 0,
+                    leftMargin: 56,
+                    rightMargin: 56,
                 }}
             >
                 <ClientSideSuspense
