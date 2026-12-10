@@ -5,8 +5,8 @@ import { Navbar } from "./navbar";
 import { TemplatesGallery } from "./templates-gallery";
 import { api } from "../../../convex/_generated/api";
 import { DocumentsTable } from "./documents-table";
-import React from "react";
 import { useSearchParam } from "@/hooks/use-search-param";
+import React from "react";
 
 const Home = () => {
     const [search] = useSearchParam();
