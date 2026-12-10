@@ -21,8 +21,11 @@ import TableRow from "@tiptap/extension-table-row";
 import { useEditor, EditorContent } from "@tiptap/react";
 import { useEditorStore } from "@/store/use-editor-store";
 import { Ruler } from "./ruler";
+import { useLiveblocksExtension } from "@liveblocks/react-tiptap";
+import { Threads } from "./threads";
 
 export const Editor = () => {
+    const liveblocks = useLiveblocksExtension();
     const { setEditor } = useEditorStore();
 
     const editor = useEditor({
@@ -58,6 +61,7 @@ export const Editor = () => {
             },
         },
         extensions: [
+            liveblocks,
             StarterKit.configure({
                 link: false,
                 underline: false,
@@ -97,6 +101,7 @@ export const Editor = () => {
             <Ruler />
             <div className="min-w-max flex justify-center w-204 py-4 print:py-0 mx-auto print:w-full print:min-w-0">
                 <EditorContent editor={editor} />
+                <Threads editor={editor} />
             </div>
         </div>
     );
