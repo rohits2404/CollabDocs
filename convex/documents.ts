@@ -1,6 +1,33 @@
 import { ConvexError, v } from "convex/values";
-import { mutation, query } from "./_generated/server";
 import { paginationOptsValidator } from "convex/server";
+import { mutation, query, QueryCtx, MutationCtx } from "./_generated/server";
+import { Doc } from "./_generated/dataModel";
+
+async function getAuth(ctx: QueryCtx | MutationCtx) {
+    const user = await ctx.auth.getUserIdentity();
+
+    if (!user) {
+        throw new ConvexError("Unauthorized");
+    }
+
+    const nestedOrg = user.o as { id?: string } | undefined;
+    const organizationId =
+        (user.org_id as string | undefined) ?? nestedOrg?.id ?? undefined;
+
+    return { user, organizationId };
+}
+
+function canAccess(
+    document: Doc<"documents">,
+    userId: string,
+    organizationId: string | undefined,
+) {
+    const isOwner = document.ownerId === userId;
+    const isOrganizationMember =
+        !!document.organizationId && document.organizationId === organizationId;
+
+    return isOwner || isOrganizationMember;
+}
 
 export const create = mutation({
     args: {
@@ -8,15 +35,12 @@ export const create = mutation({
         initialContent: v.optional(v.string()),
     },
     handler: async (ctx, args) => {
-        const user = await ctx.auth.getUserIdentity();
-
-        if (!user) {
-            throw new ConvexError("Unauthorized");
-        }
+        const { user, organizationId } = await getAuth(ctx);
 
         return await ctx.db.insert("documents", {
             title: args.title ?? "Untitled Document",
             ownerId: user.subject,
+            organizationId,
             initialContent: args.initialContent,
         });
     },
@@ -28,10 +52,17 @@ export const get = query({
         search: v.optional(v.string()),
     },
     handler: async (ctx, { search, paginationOpts }) => {
-        const user = await ctx.auth.getUserIdentity();
+        const { user, organizationId } = await getAuth(ctx);
 
-        if (!user) {
-            throw new ConvexError("Unauthorized");
+        if (search && organizationId) {
+            return await ctx.db
+                .query("documents")
+                .withSearchIndex("search_title", (q) =>
+                    q
+                        .search("title", search)
+                        .eq("organizationId", organizationId),
+                )
+                .paginate(paginationOpts);
         }
 
         if (search) {
@@ -39,6 +70,15 @@ export const get = query({
                 .query("documents")
                 .withSearchIndex("search_title", (q) =>
                     q.search("title", search).eq("ownerId", user.subject),
+                )
+                .paginate(paginationOpts);
+        }
+
+        if (organizationId) {
+            return await ctx.db
+                .query("documents")
+                .withIndex("by_organization_id", (q) =>
+                    q.eq("organizationId", organizationId),
                 )
                 .paginate(paginationOpts);
         }
@@ -53,11 +93,7 @@ export const get = query({
 export const removeById = mutation({
     args: { id: v.id("documents") },
     handler: async (ctx, args) => {
-        const user = await ctx.auth.getUserIdentity();
-
-        if (!user) {
-            throw new ConvexError("Unauthorized");
-        }
+        const { user, organizationId } = await getAuth(ctx);
 
         const document = await ctx.db.get(args.id);
 
@@ -65,9 +101,7 @@ export const removeById = mutation({
             throw new ConvexError("Document Not Found");
         }
 
-        const isOwner = document.ownerId === user.subject;
-
-        if (!isOwner) {
+        if (!canAccess(document, user.subject, organizationId)) {
             throw new ConvexError("Unauthorized");
         }
 
@@ -78,11 +112,7 @@ export const removeById = mutation({
 export const updateById = mutation({
     args: { id: v.id("documents"), title: v.string() },
     handler: async (ctx, args) => {
-        const user = await ctx.auth.getUserIdentity();
-
-        if (!user) {
-            throw new ConvexError("Unauthorized");
-        }
+        const { user, organizationId } = await getAuth(ctx);
 
         const document = await ctx.db.get(args.id);
 
@@ -90,9 +120,7 @@ export const updateById = mutation({
             throw new ConvexError("Document Not Found");
         }
 
-        const isOwner = document.ownerId === user.subject;
-
-        if (!isOwner) {
+        if (!canAccess(document, user.subject, organizationId)) {
             throw new ConvexError("Unauthorized");
         }
 

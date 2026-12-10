@@ -1,6 +1,6 @@
 "use client";
 
-import { usePaginatedQuery } from "convex/react";
+import { useConvexAuth, usePaginatedQuery } from "convex/react";
 import { Navbar } from "./navbar";
 import { TemplatesGallery } from "./templates-gallery";
 import { api } from "../../../convex/_generated/api";
@@ -11,9 +11,11 @@ import { useSearchParam } from "@/hooks/use-search-param";
 const Home = () => {
     const [search] = useSearchParam();
 
+    const { isAuthenticated } = useConvexAuth();
+
     const { results, status, loadMore } = usePaginatedQuery(
         api.documents.get,
-        { search },
+        isAuthenticated ? { search } : "skip",
         { initialNumItems: 5 },
     );
 

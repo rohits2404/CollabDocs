@@ -15,6 +15,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "./ui/alert-dialog";
+import { toast } from "sonner";
 
 interface RemoveDialogProps {
     documentId: Id<"documents">;
@@ -45,9 +46,12 @@ export const RemoveDialog = ({ documentId, children }: RemoveDialogProps) => {
                         onClick={(e) => {
                             e.stopPropagation();
                             setIsRemoving(true);
-                            remove({ id: documentId }).finally(() =>
-                                setIsRemoving(false),
-                            );
+                            remove({ id: documentId })
+                                .catch(() =>
+                                    toast.error("Something Went Wrong"),
+                                )
+                                .then(() => toast.success("Document Removed"))
+                                .finally(() => setIsRemoving(false));
                         }}
                     >
                         Delete
