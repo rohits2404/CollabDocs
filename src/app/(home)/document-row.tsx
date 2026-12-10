@@ -3,23 +3,23 @@ import { SiGoogledocs } from "react-icons/si";
 import { Doc } from "../../../convex/_generated/dataModel";
 import { Building2Icon, CircleUserIcon } from "lucide-react";
 import { format } from "date-fns";
-import { useRouter } from "next/navigation";
 import { DocumentMenu } from "./document-menu";
+import Link from "next/link";
 
 interface DocumentRowProps {
     document: Doc<"documents">;
 }
 
 export const DocumentRow = ({ document }: DocumentRowProps) => {
-    const router = useRouter();
-
     return (
         <TableRow className="cursor-pointer">
             <TableCell className="w-12.5">
                 <SiGoogledocs className="size-6 fill-blue-500" />
             </TableCell>
             <TableCell className="font-medium md:w-[45%]">
-                {document.title}
+                <Link href={`/documents/${document._id}`}>
+                    {document.title}
+                </Link>
             </TableCell>
             <TableCell className="text-muted-foreground hidden md:flex items-center gap-2">
                 {document.organizationId ? (
