@@ -12,9 +12,7 @@ export function Room({ children }: { children: ReactNode }) {
     const params = useParams();
 
     return (
-        <LiveblocksProvider
-            publicApiKey={process.env.NEXT_PUBLIC_LIVEBLOCKS_PUBLIC_KEY!}
-        >
+        <LiveblocksProvider throttle={16} authEndpoint="/api/liveblocks-auth">
             <RoomProvider
                 id={params.documentId as string}
                 initialStorage={{
